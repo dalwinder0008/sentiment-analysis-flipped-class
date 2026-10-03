@@ -1,17 +1,21 @@
 import { initializeApp, getApp, getApps } from 'firebase/app';
-import { 
-  getAuth, 
-  GoogleAuthProvider, 
-  signInWithPopup, 
-  signOut, 
-  onAuthStateChanged, 
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged,
   User,
   getMultiFactorResolver,
   PhoneAuthProvider,
   PhoneMultiFactorGenerator,
   MultiFactorResolver,
   MultiFactorAssertion,
-  RecaptchaVerifier
+  RecaptchaVerifier,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  browserPopupRedirectResolver,
+  OAuthProvider
 } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
@@ -43,13 +47,17 @@ export const storage = getStorage(app, storageBucket);
 
 export const googleProvider = new GoogleAuthProvider();
 
-export { 
-  signInWithPopup, 
-  signOut, 
+export {
+  signInWithPopup,
+  signOut,
   onAuthStateChanged,
   getMultiFactorResolver,
   PhoneAuthProvider,
   PhoneMultiFactorGenerator,
-  RecaptchaVerifier
+  RecaptchaVerifier,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  browserPopupRedirectResolver,
+  OAuthProvider
 };
 export type { User, MultiFactorResolver, MultiFactorAssertion };

@@ -72,10 +72,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   return (
     <AuthContext.Provider value={{ user, profile, loading, refreshProfile }}>
       {loading ? (
-        <div className="min-h-screen bg-[#050505] flex items-center justify-center">
-          <div className="flex flex-col items-center gap-4">
-            <div className="w-12 h-12 border-2 border-white/20 border-t-white rounded-full animate-spin" />
-            <p className="text-white/50 font-mono text-xs uppercase tracking-widest animate-pulse">
+        <div className="min-h-screen bg-[#FAFAFC] flex items-center justify-center">
+          <div className="flex flex-col items-center gap-3">
+            <div className="w-10 h-10 border-3 border-brand-200 border-t-brand-600 rounded-full animate-spin" />
+            <p className="text-slate-500 font-mono text-xs uppercase tracking-widest">
               Initializing Session...
             </p>
           </div>

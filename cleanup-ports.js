@@ -1,5 +1,6 @@
 import { execSync } from 'child_process';
 import { platform } from 'os';
+import { existsSync } from 'fs';
 
 try {
   if (platform() === 'win32') {
@@ -16,6 +17,13 @@ try {
     }
   }
   console.log('[Cleanup] Port cleanup completed');
+  
+  // Auto-install missing dependencies permanently fix
+  if (!existsSync('./node_modules/canvas-confetti')) {
+    console.log('[Auto-Install] Missing packages detected. Installing them now, please wait...');
+    execSync('npm install', { stdio: 'inherit' });
+    console.log('[Auto-Install] Installation complete!');
+  }
 } catch (error) {
   console.log('[Cleanup] No processes to clean up');
 }

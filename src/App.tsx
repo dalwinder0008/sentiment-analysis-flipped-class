@@ -15,11 +15,11 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const { user, loading } = useAuth();
   
   if (loading) return (
-    <div className="min-h-screen bg-[#050505] flex items-center justify-center">
-      <div className="flex flex-col items-center gap-4">
-        <div className="w-12 h-12 border-2 border-white/20 border-t-white rounded-full animate-spin" />
-        <p className="text-white/50 font-mono text-xs uppercase tracking-widest animate-pulse">
-          Authenticating...
+    <div className="min-h-screen bg-[#FAFAFC] flex items-center justify-center">
+      <div className="flex flex-col items-center gap-3">
+        <div className="w-10 h-10 border-3 border-brand-200 border-t-brand-600 rounded-full animate-spin" />
+        <p className="text-slate-500 font-mono text-xs uppercase tracking-widest">
+          Authenticating Session...
         </p>
       </div>
     </div>
@@ -63,15 +63,15 @@ class ErrorBoundary extends React.Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-slate-950 flex items-center justify-center p-8 text-center">
-          <div className="max-w-md space-y-4">
-            <h1 className="text-2xl font-bold text-rose-500">Something went wrong</h1>
-            <p className="text-slate-400">{this.state.error?.message || "An unexpected error occurred."}</p>
+        <div className="min-h-screen bg-[#FAFAFC] flex items-center justify-center p-8 text-center text-slate-900">
+          <div className="max-w-md space-y-4 bg-white p-8 rounded-3xl border border-slate-200 shadow-xl">
+            <h1 className="text-2xl font-bold text-rose-600">Something went wrong</h1>
+            <p className="text-slate-600 text-sm">{this.state.error?.message || "An unexpected error occurred."}</p>
             <button 
               onClick={() => window.location.reload()}
-              className="px-6 py-2 bg-brand-600 rounded-lg text-white"
+              className="btn-primary w-full text-sm font-semibold"
             >
-              Reload App
+              Reload Application
             </button>
           </div>
         </div>

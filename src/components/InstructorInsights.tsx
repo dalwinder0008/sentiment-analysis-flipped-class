@@ -31,7 +31,6 @@ export default function InstructorInsights({ reviews }: InstructorInsightsProps)
     try {
       const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || "" });
       
-      // Only analyze the most recent 50 reviews to keep it focused and efficient
       const recentReviews = reviews.slice(0, 50);
       const reviewsText = recentReviews.map(r => 
         `Rating: ${r.rating}/5, Sentiment: ${r.sentiment}, Content: ${r.content}`
@@ -74,7 +73,6 @@ export default function InstructorInsights({ reviews }: InstructorInsightsProps)
   };
 
   useEffect(() => {
-    // Re-generate insights whenever the number of reviews changes
     if (reviews.length > 0) {
       generateInsights();
     }
@@ -83,23 +81,23 @@ export default function InstructorInsights({ reviews }: InstructorInsightsProps)
   if (reviews.length === 0) return null;
 
   return (
-    <GlowCard customSize className="overflow-hidden relative group h-auto" glowColor="purple">
-      <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-        <Brain className="w-24 h-24 text-brand-400" />
+    <GlowCard customSize className="overflow-hidden relative group p-6 sm:p-8 h-auto" glowColor="purple">
+      <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity pointer-events-none">
+        <Brain className="w-28 h-28 text-brand-600" />
       </div>
 
-      <div className="flex items-center justify-between mb-6 relative z-10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 relative z-10 gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-brand-600/20 flex items-center justify-center">
-            <Sparkles className="w-5 h-5 text-brand-400" />
+          <div className="w-10 h-10 rounded-xl bg-brand-50 border border-brand-200/80 flex items-center justify-center shrink-0 shadow-2xs">
+            <Sparkles className="w-5 h-5 text-brand-600" />
           </div>
           <div>
-            <h3 className="text-xl font-bold">AI Instructor Insights</h3>
+            <h3 className="text-xl font-bold text-slate-900 tracking-tight">AI Pedagogical Insights</h3>
             <div className="flex items-center gap-2">
-              <p className="text-sm text-slate-400">Strategic analysis powered by Gemini</p>
+              <p className="text-xs sm:text-sm text-slate-500">Real-time instructional synthesis</p>
               {lastUpdated && !loading && (
-                <span className="text-[10px] text-emerald-500/60 font-mono">
-                  • Updated {lastUpdated.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                <span className="text-[10px] text-emerald-600 font-mono font-medium">
+                  • Refreshed {lastUpdated.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                 </span>
               )}
             </div>
@@ -108,10 +106,10 @@ export default function InstructorInsights({ reviews }: InstructorInsightsProps)
         <button 
           onClick={generateInsights}
           disabled={loading}
-          className="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-medium transition-colors flex items-center gap-2 disabled:opacity-50"
+          className="self-start sm:self-auto px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 transition-all flex items-center gap-2 disabled:opacity-50 shadow-2xs"
         >
-          {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-          Regenerate
+          {loading ? <Loader2 className="w-4 h-4 animate-spin text-brand-600" /> : <Sparkles className="w-4 h-4 text-brand-600" />}
+          Regenerate Insights
         </button>
       </div>
 
@@ -122,81 +120,83 @@ export default function InstructorInsights({ reviews }: InstructorInsightsProps)
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="py-12 flex flex-col items-center justify-center space-y-4"
+            className="py-12 flex flex-col items-center justify-center space-y-3"
           >
             <div className="relative">
-              <div className="w-12 h-12 border-4 border-brand-600/20 rounded-full" />
-              <div className="absolute top-0 left-0 w-12 h-12 border-4 border-brand-600 border-t-transparent rounded-full animate-spin" />
+              <div className="w-10 h-10 border-3 border-brand-200 rounded-full" />
+              <div className="absolute top-0 left-0 w-10 h-10 border-3 border-brand-600 border-t-transparent rounded-full animate-spin" />
             </div>
-            <p className="text-slate-400 animate-pulse">Analyzing student sentiment patterns...</p>
+            <p className="text-slate-500 text-xs sm:text-sm font-medium animate-pulse">
+              Synthesizing student sentiment patterns...
+            </p>
           </motion.div>
         ) : error ? (
           <motion.div 
             key="error"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="p-6 bg-rose-500/10 border border-rose-500/20 rounded-xl text-center"
+            className="p-5 bg-rose-50 border border-rose-200/80 rounded-2xl text-center"
           >
-            <AlertCircle className="w-8 h-8 text-rose-500 mx-auto mb-2" />
-            <p className="text-rose-400">{error}</p>
+            <AlertCircle className="w-6 h-6 text-rose-600 mx-auto mb-2" />
+            <p className="text-rose-700 text-sm font-medium">{error}</p>
           </motion.div>
         ) : insights ? (
           <motion.div 
             key="content"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            className="space-y-8 relative z-10"
+            className="space-y-6 relative z-10"
           >
-            <div className="p-4 bg-brand-600/5 border border-brand-600/10 rounded-xl">
-              <p className="text-slate-300 italic leading-relaxed">
+            <div className="p-4 bg-brand-50/70 border border-brand-100 rounded-2xl">
+              <p className="text-slate-700 italic leading-relaxed text-sm sm:text-base">
                 "{insights.summary}"
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-4">
-                <h4 className="flex items-center gap-2 font-bold text-emerald-400">
-                  <CheckCircle2 className="w-5 h-5" />
-                  Key Strengths
+              <div className="space-y-3">
+                <h4 className="flex items-center gap-2 font-bold text-emerald-700 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                  Demonstrated Strengths
                 </h4>
                 <ul className="space-y-2">
                   {insights.strengths.map((s, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-slate-400">
+                    <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0" />
-                      {s}
+                      <span>{s}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="space-y-4">
-                <h4 className="flex items-center gap-2 font-bold text-rose-400">
-                  <AlertCircle className="w-5 h-5" />
+              <div className="space-y-3">
+                <h4 className="flex items-center gap-2 font-bold text-rose-700 text-sm">
+                  <AlertCircle className="w-4 h-4 text-rose-600" />
                   Areas for Improvement
                 </h4>
                 <ul className="space-y-2">
                   {insights.weaknesses.map((w, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-slate-400">
+                    <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600">
                       <span className="w-1.5 h-1.5 rounded-full bg-rose-500 mt-1.5 shrink-0" />
-                      {w}
+                      <span>{w}</span>
                     </li>
                   ))}
                 </ul>
               </div>
             </div>
 
-            <div className="pt-6 border-t border-white/5">
-              <h4 className="flex items-center gap-2 font-bold text-brand-400 mb-4">
-                <Lightbulb className="w-5 h-5" />
+            <div className="pt-5 border-t border-slate-100">
+              <h4 className="flex items-center gap-2 font-bold text-slate-900 mb-4 text-sm">
+                <Lightbulb className="w-4 h-4 text-brand-600" />
                 Strategic Action Plan
               </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 {insights.actionPlan.map((plan, i) => (
-                  <div key={i} className="p-4 bg-white/5 border border-white/10 rounded-xl text-sm text-slate-300 flex gap-3">
-                    <span className="flex items-center justify-center w-6 h-6 rounded-lg bg-brand-600/20 text-brand-400 font-bold shrink-0">
+                  <div key={i} className="p-4 bg-slate-50 border border-slate-200/80 rounded-xl text-xs sm:text-sm text-slate-700 flex gap-3 shadow-2xs">
+                    <span className="flex items-center justify-center w-6 h-6 rounded-lg bg-brand-100 text-brand-700 font-bold shrink-0 text-xs">
                       {i + 1}
                     </span>
-                    {plan}
+                    <span className="leading-snug">{plan}</span>
                   </div>
                 ))}
               </div>
